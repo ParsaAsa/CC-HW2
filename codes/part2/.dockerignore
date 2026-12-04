@@ -1,0 +1,14 @@
+.git
+.gitignore
+tests/
+site/
+postman/
+tools/
+data/
+README.md
+requirements-dev.txt
+compose.yaml
+.env
+.env.example
+__pycache__/
+*.pyc

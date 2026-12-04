@@ -18,7 +18,24 @@ def join(path: str | Path, name: str) -> int:
     stripped name is empty, longer than 40 characters, or the original
     name contains a newline.
     """
-    raise NotImplementedError("TODO: append a line and return the ticket number")
+    if "\n" in name or "\r" in name:
+        raise ValueError("name must not contain newlines")
+
+    cleaned = name.strip()
+    if not cleaned or len(cleaned) > 40:
+        raise ValueError("invalid name length")
+
+    queue_path = Path(path)
+    queue_path.parent.mkdir(parents=True, exist_ok=True)
+
+    existing = []
+    if queue_path.exists():
+        content = queue_path.read_text(encoding="utf-8")
+        existing = [line for line in content.splitlines() if line != ""]
+
+    existing.append(cleaned)
+    queue_path.write_text("\n".join(existing) + "\n", encoding="utf-8")
+    return len(existing)
 
 
 def take(path: str | Path) -> str:
@@ -26,4 +43,19 @@ def take(path: str | Path) -> str:
 
     Raise LookupError when the file is missing or has no names.
     """
-    raise NotImplementedError("TODO: remove the first line and return that name")
+    queue_path = Path(path)
+    if not queue_path.exists():
+        raise LookupError("queue file does not exist")
+
+    content = queue_path.read_text(encoding="utf-8")
+    lines = [line for line in content.splitlines() if line != ""]
+    if not lines:
+        raise LookupError("queue is empty")
+
+    first = lines[0]
+    remaining = lines[1:]
+    if remaining:
+        queue_path.write_text("\n".join(remaining) + "\n", encoding="utf-8")
+    else:
+        queue_path.write_text("", encoding="utf-8")
+    return first
