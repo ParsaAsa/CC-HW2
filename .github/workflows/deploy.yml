@@ -1,19 +1,19 @@
 name: Deploy
 
 on:
-  push:
-    tags:
-      - "v*"
-  workflow_dispatch:
+push:
+tags:
+  - "v*"
+workflow_dispatch:
 
 jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Validate deployment configuration
-        run: |
-          test -f codes/part2/compose.yaml
-          test -f codes/part2/nginx.conf
-          test -f codes/part2/site/index.html
-          echo "Deployment bundle checks passed"
+deploy:
+runs-on: ubuntu-latest
+steps:
+  - uses: actions/checkout@v4
+  - name: Validate deployment configuration
+    run: |
+      test -f codes/part2/compose.yaml
+      test -f codes/part2/nginx.conf
+      test -f codes/part2/site/index.html
+      echo "Deployment bundle checks passed"
